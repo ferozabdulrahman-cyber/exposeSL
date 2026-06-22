@@ -1,52 +1,194 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Me</title>
-    <link rel="stylesheet" type="text/css" href="power-recap.css" />
-  </head>
-  <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Layout with Voter Data and Quote</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
 
-    <h1>Muslim survey</h1>      1<p></p>Is Somalilanders Guilty of Treason Agaisnst Somalia All and his prophet by surendering Alqsa Mosque to Israel
-    />
-      2. .</
-      3.  :</h3>
-    
-    <img
-      src="gaza.jpg"
-      alt="cute puppy with mast"
-      class="animal"
-      width="300"
-      height="200"
-    />
-    <img
-      src="bitch.jpg"
-      alt="cute puppy with mast"
-      class="animal"
-      width="300"
-      height="200"
-    />
-    
+        .content-container {
+            max-width: 650px;
+            text-align: center;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
 
-    <section>
-      <p>
-        Type any skill you want to search, and let me show you what I can do with <strong>JavaScript</strong>!
-      </p>
-      
-      <input
-        id="searchInput"
-        type="text"
-        placeholder="Try 'HTML', 'CSS', or 'JavaScript'"
-      />
-      
-      <button id="searchButton">Search</button>
-      
-      <p id="searchResult"></p>
-    </section>
+        /* Your complete custom question styled at the very top */
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            color: #1a202c;
+        }
 
-    <script src="power-recap.js"></script>
-  </body>
+        /* 3-Image horizontal grid layout */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .grid-image {
+            width: 100%;
+            height: 150px; /* Fixed height keeps the layout uniform even if images vary */
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Red and Green formatting for voter results */
+        .text-red {
+            color: #d9534f;
+        }
+        .text-green {
+            color: #2b8a3e;
+        }
+
+        .results-display {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* Voter count label styling */
+        .vote-count-label {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Voting Button Layout */
+        .button-group {
+            margin-bottom: 30px;
+        }
+        .vote-btn {
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            color: white;
+        }
+        .vote-btn:active {
+            transform: scale(0.95);
+        }
+        .btn-yes {
+            background-color: #2b8a3e;
+        }
+        .btn-yes:hover {
+            background-color: #236f32;
+        }
+        .btn-no {
+            background-color: #d9534f;
+        }
+        .btn-no:hover {
+            background-color: #b54340;
+        }
+
+        /* Text below the survey formatting */
+        .quote-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333333;
+            font-style: italic;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        .quote-source {
+            font-size: 0.85rem;
+            color: #666666;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-container">
+        
+        <!-- 1. Custom Question placed explicitly at the top -->
+        <h2 class="question-text">
+            Do u consider Somalilander Guilty of Treason Against their country Somalia spying for other goverment and selling out Palastine and voilating Interational Law and human decency
+        </h2>
+
+        <!-- 2. The 3-Image row layout directly under the question -->
+        <div class="image-grid">
+            <img src="gaza.jpg" alt="Visual 1" class="grid-image">
+            <img src="gaza2.avif" alt="Visual 2" class="grid-image">
+            <img src="bitch.jpg" alt="Visual 3" class="grid-image">
+        </div>
+
+        <!-- 3. Dynamic Header displaying live voter percentage splits -->
+        <div class="results-display">
+            <span class="text-green">Yes: <span id="yes-percent">50%</span></span>
+            <span> | </span>
+            <span class="text-red">No: <span id="no-percent">50%</span></span>
+        </div>
+
+        <!-- Live Tracker showing total responses submitted -->
+        <div class="vote-count-label">
+            Total Votes Cast: <span id="total-clicks">100</span>
+        </div>
+
+        <!-- 4. Interactive Survey Buttons -->
+        <div class="button-group">
+            <button class="vote-btn btn-yes" onclick="castVote('yes')">Vote YES</button>
+            <button class="vote-btn btn-no" onclick="castVote('no')">Vote NO</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #e2e8f0;">
+
+        <!-- 5. Hadith Text and Source details neatly below the survey area -->
+        <p class="quote-text">
+            “The parable of the believers in their affection, mercy, and compassion for each other is that of a body. When any limb aches, the whole body reacts with sleeplessness and fever.”
+        </p>
+        <div class="quote-source">
+            Source: Ṣaḥīḥ al-Bukhārī 6011, Ṣaḥīḥ Muslim 2586
+        </div>
+
+    </div>
+
+    <!-- Inline Scripting to recalculate the percentages dynamically on click -->
+    <script>
+        // Start with an even split baseline of 50/50 (100 total votes)
+        let yesVotes = 50;
+        let noVotes = 50;
+
+        function castVote(choice) {
+            // Increment based on the user click
+            if (choice === 'yes') {
+                yesVotes++;
+            } else if (choice === 'no') {
+                noVotes++;
+            }
+
+            // Calculate the total and relative weights
+            let totalVotes = yesVotes + noVotes;
+            let yesPercentage = Math.round((yesVotes / totalVotes) * 100);
+            let noPercentage = Math.round((noVotes / totalVotes) * 100);
+
+            // Dynamically update the DOM elements
+            document.getElementById('yes-percent').innerText = yesPercentage + '%';
+            document.getElementById('no-percent').innerText = noPercentage + '%';
+            document.getElementById('total-clicks').innerText = totalVotes;
+        }
+    </script>
+
+</body>
 </html>
