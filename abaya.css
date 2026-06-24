@@ -1,0 +1,267 @@
+/* CSS Reset and Global Setup */
+*/* ==========================================
+   1. GLOBAL STYLES & RESET
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fcfbfa;
+  color: #2b2927;
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding: 40px 20px;
+}
+
+/* ==========================================
+   2. LUXURY HEADER
+   ========================================== */
+.luxury-header {
+  text-align: center;
+  margin-bottom: 50px;
+  padding: 20px 0;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: #8c7e74;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.luxury-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #1a1817;
+  margin-bottom: 10px;
+}
+
+.brand-director-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #615a55;
+}
+
+/* ==========================================
+   3. FIXED HERO (CENTERED SIDE-BY-SIDE IMAGES)
+   ========================================== */
+.hero-showcase-split {
+  display: flex;
+  justify-content: center; /* Centers the images horizontally */
+  align-items: center;
+  gap: 24px; /* Space between the two images */
+  max-width: 1100px;
+  margin: 0 auto 80px auto; /* Centered block layout with bottom spacing */
+}
+
+.hero-frame-half {
+  flex: 1;
+  max-width: 480px; /* Constrains size to keep them perfectly balanced */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.luxury-hero-img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover; /* Ensures images crop beautifully without distortion */
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.luxury-hero-img:hover {
+  transform: scale(1.02);
+}
+
+/* ==========================================
+   4. LOWER DUAL-COLUMN GRID
+   ========================================== */
+.dual-column-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto 80px auto;
+  align-items: start;
+}
+
+.product-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.image-frame {
+  width: 100%;
+  max-height: 400px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.column-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-description {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: #4a4540;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Luxury Details Card */
+.details-card-luxury {
+  background-color: #f5f2ee;
+  padding: 40px;
+  border: 1px solid #e6e1da;
+}
+
+.card-tag {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: #8c7e74;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.luxury-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1a1817;
+  margin-bottom: 25px;
+}
+
+.luxury-specs-list {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.luxury-specs-list li {
+  font-size: 0.85rem;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6e1da;
+  color: #59534e;
+}
+
+.luxury-specs-list li strong {
+  color: #1a1817;
+  font-weight: 500;
+  display: inline-block;
+  width: 100px;
+}
+
+.secondary-desc {
+  font-size: 1.1rem;
+}
+
+/* ==========================================
+   5. INTERACTIVE LOUNGE & FOOTER
+   ========================================== */
+.interaction-lounge {
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 1px solid #e6e1da;
+  padding-top: 60px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+}
+
+.philosophy-block h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.philosophy-block p {
+  font-size: 0.95rem;
+  color: #615a55;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* Search / Inquiry Box */
+.search-instruction {
+  font-size: 0.85rem;
+  color: #615a55;
+  margin-bottom: 15px;
+}
+
+.input-action-bar {
+  display: flex;
+  border-bottom: 1px solid #1a1817;
+  padding-bottom: 5px;
+}
+
+.input-action-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  padding: 10px 5px;
+  color: #1a1817;
+}
+
+.input-action-bar input:focus {
+  outline: none;
+}
+
+.input-action-bar button {
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #1a1817;
+  padding: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.input-action-bar button:hover {
+  color: #8c7e74;
+}
+
+#searchResult {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #8c7e74;
+}
+
+/* ==========================================
+   6. RESPONSIVE MEDIA QUERIES
+   ========================================== */
+@media (max-width: 868px) {
+  .hero-showcase-split {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .luxury-hero-img {
+    height: 450px;
+  }
+
+  .dual-column-grid,
+  .interaction-lounge {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
